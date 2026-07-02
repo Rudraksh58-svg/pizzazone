@@ -1,0 +1,133 @@
+/**
+ * data/pizzas.js  –  Single source of truth for the pizza menu.
+ *
+ * Used by:
+ *   - api.js (simulated getPizzas / getPizza)
+ *   - Home.jsx (featured cards)
+ *   - Any component that needs pizza data
+ *
+ * Shape mirrors the Django Pizza model so the same component code works
+ * whether data comes from the simulated API or a real backend.
+ */
+
+export const PIZZAS = [
+  {
+    id: 1,
+    name: 'Margherita Pizza',
+    slug: 'margherita-pizza',
+    price: 199,
+    category: 'Veg',
+    image: 'https://images.unsplash.com/photo-1604382355076-af4b0eb60143',
+    description: 'Classic cheese pizza with fresh basil and rich tomato sauce.',
+    is_available: true,
+    is_featured: true,
+    average_rating: 4.8,
+    review_count: 124,
+  },
+  {
+    id: 2,
+    name: 'Farmhouse Pizza',
+    slug: 'farmhouse-pizza',
+    price: 249,
+    category: 'Veg',
+    image: 'https://images.unsplash.com/photo-1513104890138-7c749659a591',
+    description: 'Loaded with capsicum, onion, tomato, and mozzarella cheese.',
+    is_available: true,
+    is_featured: false,
+    average_rating: 4.6,
+    review_count: 89,
+  },
+  {
+    id: 3,
+    name: 'Cheese Burst Pizza',
+    slug: 'cheese-burst-pizza',
+    price: 299,
+    category: 'Veg',
+    image: 'https://images.unsplash.com/photo-1594007654729-407eedc4be65',
+    description: 'Extra cheese inside the crust with creamy toppings.',
+    is_available: true,
+    is_featured: true,
+    average_rating: 4.9,
+    review_count: 210,
+  },
+  {
+    id: 4,
+    name: 'Paneer Tikka Pizza',
+    slug: 'paneer-tikka-pizza',
+    price: 329,
+    category: 'Veg',
+    image: 'https://images.unsplash.com/photo-1476224203421-9ac39bcb3327',
+    description: 'Spicy paneer tikka cubes with onion and green capsicum.',
+    is_available: true,
+    is_featured: false,
+    average_rating: 4.7,
+    review_count: 76,
+  },
+  {
+    id: 5,
+    name: 'Pepperoni Pizza',
+    slug: 'pepperoni-pizza',
+    price: 349,
+    category: 'Non-Veg',
+    image: 'https://images.unsplash.com/photo-1628840042765-356cda07504e',
+    description: 'Loaded with spicy pepperoni and melted mozzarella cheese.',
+    is_available: true,
+    is_featured: true,
+    average_rating: 4.9,
+    review_count: 315,
+  },
+  {
+    id: 6,
+    name: 'BBQ Chicken Pizza',
+    slug: 'bbq-chicken-pizza',
+    price: 379,
+    category: 'Non-Veg',
+    image: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38',
+    description: 'Grilled chicken with smoky BBQ sauce and cheese.',
+    is_available: true,
+    is_featured: false,
+    average_rating: 4.8,
+    review_count: 143,
+  },
+  {
+    id: 7,
+    name: 'Double Cheese Veggie',
+    slug: 'double-cheese-veggie',
+    price: 319,
+    category: 'Veg',
+    image: 'https://images.unsplash.com/photo-1571407970349-bc81e7e96d47',
+    description: 'Double layer of mozzarella with bell peppers, olives, and corn.',
+    is_available: true,
+    is_featured: false,
+    average_rating: 4.7,
+    review_count: 98,
+  },
+  {
+    id: 8,
+    name: 'Chicken Tikka Pizza',
+    slug: 'chicken-tikka-pizza',
+    price: 399,
+    category: 'Non-Veg',
+    image: 'https://images.unsplash.com/photo-1590947132387-155cc02f3212',
+    description: 'Juicy chicken tikka with tandoori spices, onion, and mint chutney drizzle.',
+    is_available: true,
+    is_featured: true,
+    average_rating: 4.9,
+    review_count: 267,
+  },
+  {
+    id: 9,
+    name: 'Mexican Green Wave',
+    slug: 'mexican-green-wave',
+    price: 289,
+    category: 'Veg',
+    image: 'https://images.unsplash.com/photo-1552539618-7eec9b4d1796',
+    description: 'Loaded with jalapeños, green capsicum, sweet corn, and tangy salsa.',
+    is_available: true,
+    is_featured: false,
+    average_rating: 4.6,
+    review_count: 55,
+  },
+]
+
+export default PIZZAS

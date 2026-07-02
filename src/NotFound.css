@@ -1,0 +1,388 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap');
+
+/* ══════════════════════════════════════════
+   TOKENS
+══════════════════════════════════════════ */
+:root {
+  --red:       #d62828;
+  --red-dark:  #a31515;
+  --red-light: #ff6b6b;
+  --cream:     #fdf8f2;
+  --warm:      #fff4e8;
+  --charcoal:  #17120a;
+  --muted:     #7a6a5a;
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'DM Sans', sans-serif;
+
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --out:    cubic-bezier(0.22, 1,    0.36, 1);
+}
+
+/* ══════════════════════════════════════════
+   BASE
+══════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--charcoal);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ══════════════════════════════════════════
+   PAGE LAYOUT
+══════════════════════════════════════════ */
+.notfound-page {
+  min-height: 100vh;
+  background: linear-gradient(145deg, var(--cream) 0%, #ffe8e8 55%, var(--warm) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ══════════════════════════════════════════
+   BACKGROUND BLOBS
+   — pure CSS animation (no state needed)
+══════════════════════════════════════════ */
+.nf-blob {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.nf-blob-1 {
+  width: 480px; height: 480px;
+  background: radial-gradient(circle, rgba(214,40,40,0.07) 0%, transparent 60%);
+  top: -120px; left: -100px;
+  animation: blob-a 14s ease-in-out infinite alternate;
+}
+.nf-blob-2 {
+  width: 380px; height: 380px;
+  background: radial-gradient(circle, rgba(214,40,40,0.05) 0%, transparent 60%);
+  bottom: -80px; right: -80px;
+  animation: blob-b 16s ease-in-out infinite alternate;
+}
+@keyframes blob-a { to { transform: translate(60px, 70px) scale(1.12); } }
+@keyframes blob-b { to { transform: translate(-50px, -40px) scale(1.08); } }
+
+/* ══════════════════════════════════════════
+   FLOATING PARTICLES
+   — spawned/removed by useFloatingParticles (useState + setInterval in useEffect)
+══════════════════════════════════════════ */
+.nf-particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+@keyframes particle-rise {
+  0%   { transform: translateY(100vh) scale(0.5); opacity: 0; }
+  15%  { opacity: 0.6; }
+  85%  { opacity: 0.3; }
+  100% { transform: translateY(-10vh) scale(1.1) rotate(25deg); opacity: 0; }
+}
+
+.nf-particle {
+  position: absolute;
+  bottom: 0;
+  animation: particle-rise linear both;
+  filter: blur(0.3px);
+  user-select: none;
+}
+
+/* ══════════════════════════════════════════
+   CARD
+   — .card-show toggled by useCardVisible (useState)
+══════════════════════════════════════════ */
+.notfound-card {
+  background: white;
+  border-radius: 30px;
+  padding: 60px 48px;
+  max-width: 520px;
+  width: 100%;
+  text-align: center;
+  box-shadow:
+    0 24px 80px rgba(214, 40, 40, 0.12),
+    0 4px 24px rgba(0,0,0,0.06);
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+
+  /* Start state — .card-show triggers entrance */
+  opacity: 0;
+  transform: translateY(48px) scale(0.94);
+  transition: opacity 0.65s var(--out), transform 0.65s var(--out);
+}
+.notfound-card.card-show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Decorative top bar */
+.notfound-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 8%; right: 8%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--red), var(--red-light), var(--red), transparent);
+  border-radius: 0 0 3px 3px;
+  opacity: 0;
+  transition: opacity 0.6s 0.5s;
+}
+.notfound-card.card-show::before { opacity: 1; }
+
+/* ══════════════════════════════════════════
+   PIZZA EMOJI
+   — translateY + rotate driven by usePizzaFloat (useState + rAF in useEffect)
+   — .pizza-burst class toggled by pizzaClicked useState
+══════════════════════════════════════════ */
+.notfound-emoji-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 120px; height: 120px;
+  margin: 0 auto 8px;
+  cursor: pointer;
+}
+
+/* Pizza emoji — transform driven by inline style from usePizzaFloat */
+.notfound-emoji {
+  font-size: 5rem;
+  display: inline-block;
+  line-height: 1;
+  will-change: transform;
+  filter: drop-shadow(0 4px 12px rgba(214,40,40,0.25));
+  transition: filter 0.2s;
+  user-select: none;
+}
+.notfound-emoji-wrap:hover .notfound-emoji {
+  filter: drop-shadow(0 6px 20px rgba(214,40,40,0.45));
+}
+
+/* Burst animation — triggered by .pizza-burst class from pizzaClicked useState */
+@keyframes pizza-burst {
+  0%   { transform: scale(1); }
+  30%  { transform: scale(1.5) rotate(20deg); }
+  60%  { transform: scale(0.85) rotate(-10deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+.notfound-emoji-wrap.pizza-burst .notfound-emoji {
+  animation: pizza-burst 0.6s var(--spring);
+}
+
+/* Orbit ring — CSS-only spin */
+.pizza-orbit {
+  position: absolute;
+  width: 110px; height: 110px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(214,40,40,0.2);
+  animation: orbit-spin 6s linear infinite;
+}
+@keyframes orbit-spin { to { transform: rotate(360deg); } }
+
+.orbit-dot {
+  position: absolute;
+  top: -4px; left: 50%;
+  transform: translateX(-50%);
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--red);
+  opacity: 0.6;
+}
+
+/* ══════════════════════════════════════════
+   404 DIGITS
+   — each digit text driven by useCounterDigits (useState + setInterval)
+   — .digits-show triggers staggered entrance
+══════════════════════════════════════════ */
+.nf-404 {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-bottom: 12px;
+  line-height: 1;
+}
+
+.nf-digit {
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 18vw, 8rem);
+  font-weight: 900;
+  color: var(--red);
+  display: inline-block;
+  letter-spacing: -4px;
+
+  /* Entrance — staggered via CSS delay + digits-show class */
+  opacity: 0;
+  transform: translateY(-30px) scale(0.7);
+  transition: opacity 0.55s var(--spring), transform 0.55s var(--spring);
+}
+
+/* digits-show drives entrance of all 3 digits with stagger */
+.nf-404.digits-show .nf-digit-0 { opacity: 1; transform: none; transition-delay: 0.3s; }
+.nf-404.digits-show .nf-digit-1 { opacity: 1; transform: none; transition-delay: 0.42s; }
+.nf-404.digits-show .nf-digit-2 { opacity: 1; transform: none; transition-delay: 0.54s; }
+
+/* Spinning feel on individual digits while rolling */
+.nf-digit {
+  animation: digit-tick 0.06s step-end;
+}
+
+/* ══════════════════════════════════════════
+   HEADLINE
+   — .headline-in triggered by cardVisible useState
+══════════════════════════════════════════ */
+.nf-headline {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 4vw, 1.9rem);
+  font-weight: 700;
+  color: var(--charcoal);
+  margin-bottom: 16px;
+  line-height: 1.25;
+
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s var(--out) 0.7s, transform 0.6s var(--out) 0.7s;
+}
+.nf-headline.headline-in { opacity: 1; transform: translateY(0); }
+
+/* ══════════════════════════════════════════
+   TYPEWRITER MESSAGE
+   — text driven by useTypewriter (useState + setInterval in useEffect)
+   — cursor blinks via CSS
+══════════════════════════════════════════ */
+.nf-message {
+  color: var(--muted);
+  font-size: 0.97rem;
+  line-height: 1.8;
+  margin-bottom: 32px;
+  font-weight: 300;
+  min-height: 4.5em;
+}
+
+.nf-cursor {
+  display: inline-block;
+  color: var(--red);
+  margin-left: 1px;
+  font-weight: 400;
+  animation: blink 1s step-end infinite;
+}
+@keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+
+/* ══════════════════════════════════════════
+   ACTION BUTTONS
+   — .btn-hovered class toggled by useButtonHover (useState) per button
+   — .actions-in triggered by cardVisible
+══════════════════════════════════════════ */
+.notfound-actions {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s var(--out) 1.1s, transform 0.6s var(--out) 1.1s;
+}
+.notfound-actions.actions-in { opacity: 1; transform: translateY(0); }
+
+.nf-btn {
+  text-decoration: none;
+  padding: 13px 28px;
+  border-radius: 35px;
+  font-size: 0.93rem;
+  font-weight: 600;
+  font-family: var(--font-body);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.28s var(--spring), box-shadow 0.28s, background 0.22s, color 0.22s;
+}
+
+/* Shine sweep on hover — triggered when .btn-hovered is set by useButtonHover */
+.btn-shine {
+  position: absolute; inset: 0;
+  background: rgba(255,255,255,0.22);
+  transform: translateX(-110%) skewX(-20deg);
+  transition: transform 0.45s var(--out);
+  pointer-events: none;
+}
+.nf-btn.btn-hovered .btn-shine { transform: translateX(110%) skewX(-20deg); }
+
+/* Primary button */
+.nf-home {
+  background: var(--red);
+  color: white;
+  box-shadow: 0 6px 20px rgba(214,40,40,0.32);
+}
+.nf-home.btn-hovered {
+  color: white;
+  background: var(--red-dark);
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 10px 28px rgba(214,40,40,0.45);
+}
+
+/* Outline button */
+.nf-outline {
+  background: transparent;
+  color: var(--red);
+  border: 2px solid var(--red);
+}
+.nf-outline.btn-hovered {
+  background: var(--red);
+  color: white;
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 8px 22px rgba(214,40,40,0.35);
+}
+
+/* ══════════════════════════════════════════
+   TAGLINE
+   — .tagline-in triggered by cardVisible useState
+══════════════════════════════════════════ */
+.nf-tagline {
+  font-size: 0.82rem;
+  color: rgba(0,0,0,0.28);
+  letter-spacing: 0.3px;
+  margin: 0;
+  font-weight: 400;
+
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.5s var(--out) 1.4s, transform 0.5s var(--out) 1.4s;
+}
+.nf-tagline.tagline-in { opacity: 1; transform: translateY(0); }
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media (max-width: 480px) {
+  .notfound-card { padding: 44px 22px; }
+  .nf-digit      { font-size: 5rem; letter-spacing: -3px; }
+  .nf-headline   { font-size: 1.4rem; }
+  .notfound-actions { flex-direction: column; align-items: center; }
+  .nf-btn        { width: 100%; justify-content: center; }
+  .pizza-orbit   { width: 90px; height: 90px; }
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+  .notfound-card,
+  .nf-404,
+  .nf-digit,
+  .nf-headline,
+  .notfound-actions,
+  .nf-tagline { opacity: 1 !important; transform: none !important; }
+  .notfound-emoji { transform: none !important; }
+}

@@ -1,0 +1,230 @@
+/* ── Order History page styles ──────────────────────────────────────────── */
+.oh-root { min-height: 100vh; background: var(--cream, #fdf8f2); }
+
+.oh-hero {
+  background: linear-gradient(135deg, #17120a 0%, #2d1a0a 100%);
+  padding: 100px 24px 60px;
+  text-align: center;
+}
+.oh-hero-badge {
+  display: inline-block;
+  background: rgba(214,40,40,.15);
+  color: #ff8a65;
+  border: 1px solid rgba(214,40,40,.3);
+  border-radius: 100px;
+  padding: 6px 18px;
+  font-size: .82rem;
+  letter-spacing: .05em;
+  margin-bottom: 16px;
+}
+.oh-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  color: #fff;
+  margin: 0 0 12px;
+}
+.oh-hero h1 em { color: #ff6b6b; font-style: italic; }
+.oh-hero p { color: rgba(255,255,255,.6); margin: 0; }
+
+.oh-container { max-width: 860px; margin: 0 auto; padding: 40px 20px 80px; }
+
+/* Loading skeletons */
+.oh-loading { display: flex; flex-direction: column; gap: 16px; }
+.oh-skeleton {
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  border: 1px solid rgba(0,0,0,.07);
+  display: flex; flex-direction: column; gap: 12px;
+}
+.skel-line {
+  height: 14px; border-radius: 7px;
+  background: linear-gradient(90deg, #f0ece8 25%, #e8e2da 50%, #f0ece8 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+.skel-wide { width: 60%; }
+.skel-narrow { width: 35%; }
+@keyframes shimmer { from { background-position: 200% 0 } to { background-position: -200% 0 } }
+
+/* Error & empty */
+.oh-error, .oh-empty { text-align: center; padding: 60px 20px; }
+.oh-error span { font-size: 2.5rem; }
+.oh-error p { color: #6b7280; margin-top: 12px; }
+.oh-empty-icon { font-size: 3.5rem; margin-bottom: 16px; }
+.oh-empty h3 { font-size: 1.4rem; margin: 0 0 8px; }
+.oh-empty p { color: #6b7280; margin: 0 0 24px; }
+.oh-menu-btn {
+  display: inline-block;
+  background: #d62828;
+  color: #fff;
+  padding: 12px 28px;
+  border-radius: 100px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background .2s;
+}
+.oh-menu-btn:hover { background: #a31515; }
+
+/* Count */
+.oh-count { color: #7a6a5a; font-size: .9rem; margin-bottom: 20px; }
+
+/* Order List */
+.oh-list { display: flex; flex-direction: column; gap: 16px; }
+
+/* Order Card */
+.oh-card {
+  background: #fff;
+  border: 1px solid rgba(0,0,0,.08);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: box-shadow .2s, transform .2s;
+}
+.oh-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,.1); transform: translateY(-1px); }
+
+.oh-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  cursor: pointer;
+  gap: 16px;
+}
+.oh-card-left { display: flex; align-items: center; gap: 16px; }
+.oh-order-id {
+  font-family: monospace;
+  font-size: .85rem;
+  font-weight: 700;
+  background: #fdf8f2;
+  border: 1px solid #e8ddd0;
+  border-radius: 8px;
+  padding: 4px 10px;
+  color: #d62828;
+  white-space: nowrap;
+}
+.oh-order-meta { display: flex; flex-direction: column; gap: 2px; }
+.oh-date { font-size: .82rem; color: #7a6a5a; }
+.oh-items-count { font-size: .78rem; color: #a09080; }
+
+.oh-card-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+.oh-status-badge {
+  font-size: .78rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+.oh-total { font-weight: 700; font-size: 1rem; color: #17120a; }
+.oh-expand-btn {
+  background: none;
+  border: 1px solid #e8ddd0;
+  border-radius: 8px;
+  width: 32px; height: 32px;
+  cursor: pointer;
+  font-size: .7rem;
+  color: #7a6a5a;
+  transition: background .15s;
+  flex-shrink: 0;
+}
+.oh-expand-btn:hover { background: #fdf8f2; }
+
+/* Expanded body */
+.oh-card-body {
+  border-top: 1px solid #f0ebe4;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  animation: bodyIn .25s ease;
+}
+@keyframes bodyIn { from { opacity: 0; transform: translateY(-6px) } to { opacity: 1; transform: none } }
+
+/* Delivery Progress */
+.oh-progress {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+.oh-step { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 80px; }
+.oh-step-dot {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 2px solid #e8ddd0;
+  background: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .9rem;
+  color: #c0b8b0;
+  transition: all .3s;
+}
+.oh-step.oh-step-done .oh-step-dot {
+  background: #d62828; border-color: #d62828;
+  color: #fff; font-size: .8rem;
+}
+.oh-step.oh-step-active .oh-step-dot {
+  border-color: #f97316;
+  box-shadow: 0 0 0 4px rgba(249,115,22,.15);
+  font-size: 1rem;
+}
+.oh-step-label { font-size: .72rem; color: #7a6a5a; text-align: center; }
+.oh-step.oh-step-done .oh-step-label,
+.oh-step.oh-step-active .oh-step-label { color: #17120a; font-weight: 600; }
+
+.oh-step-line {
+  flex: 1; height: 2px;
+  background: #e8ddd0;
+  margin-top: 18px;
+  min-width: 20px;
+  transition: background .3s;
+}
+.oh-step-line.oh-step-line-done { background: #d62828; }
+
+.oh-cancelled-tag {
+  display: inline-block;
+  background: #fef2f2;
+  color: #ef4444;
+  border: 1px solid #fecaca;
+  border-radius: 100px;
+  padding: 8px 20px;
+  font-size: .85rem;
+  font-weight: 600;
+}
+
+/* Items */
+.oh-items-title, .oh-delivery-info h4 {
+  font-size: .85rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: #7a6a5a;
+  margin: 0 0 12px;
+}
+.oh-item-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid #f5f0eb;
+}
+.oh-item-row:last-of-type { border-bottom: none; }
+.oh-item-name { flex: 1; font-weight: 500; font-size: .9rem; }
+.oh-item-size { color: #7a6a5a; font-size: .82rem; }
+.oh-item-qty { color: #7a6a5a; font-size: .82rem; min-width: 40px; }
+.oh-item-price { font-weight: 600; min-width: 64px; text-align: right; }
+.oh-items-total {
+  display: flex; justify-content: space-between;
+  padding-top: 12px;
+  margin-top: 8px;
+  border-top: 2px solid #e8ddd0;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+/* Delivery info */
+.oh-delivery-info p { margin: 4px 0; font-size: .88rem; color: #4a3f35; }
+.oh-notes { color: #7a6a5a; font-style: italic; }
+
+@media (max-width: 600px) {
+  .oh-card-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .oh-card-right { justify-content: flex-start; }
+}

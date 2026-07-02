@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- GitHub Pages SPA fix: redirect script from 404.html -->
+    <script>
+      (function(l) {
+        if (l.search[1] === '/') {
+          var decoded = l.search.slice(1).split('&').map(function(s) {
+            return s.replace(/~and~/g, '&')
+          }).join('?');
+          window.history.replaceState(null, null,
+            l.pathname.slice(0, -1) + decoded + l.hash
+          );
+        }
+      }(window.location))
+    </script>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/pizzazone/Logo.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/pizzazone/Logo.png" />
+
+    <!-- SEO Meta Tags -->
+    <title>PizzaZone – Order Fresh Pizzas Online | Ahmedabad</title>
+    <meta name="description" content="PizzaZone – Order delicious handcrafted pizzas online. Fresh ingredients, fast delivery, and the best flavours in Ahmedabad." />
+    <meta name="keywords" content="pizza, order pizza online, pizza delivery, Ahmedabad, PizzaZone" />
+    <meta name="author" content="PizzaZone" />
+
+    <!-- Open Graph (WhatsApp / LinkedIn preview) -->
+    <meta property="og:title" content="PizzaZone – Order Fresh Pizzas Online" />
+    <meta property="og:description" content="Handcrafted pizzas with premium ingredients, fast delivery. Order now!" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://Rudraksh58-svg.github.io/pizzazone/" />
+    <meta property="og:image" content="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1200" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
